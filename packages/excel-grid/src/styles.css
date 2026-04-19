@@ -1,0 +1,578 @@
+.eg-root {
+  --eg-border: #d0d7de;
+  --eg-header-bg: #f6f8fa;
+  --eg-header-fg: #6b7280;
+  --eg-selected: #0969da;
+  --eg-selected-bg: rgba(9, 105, 218, 0.08);
+  --eg-range-bg: rgba(9, 105, 218, 0.12);
+  --eg-copy-dash: #059669;
+  --eg-error: #b42318;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--eg-border);
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC",
+    "PingFang TC", "Microsoft JhengHei", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.eg-formula-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--eg-border);
+  background: #fbfcfd;
+}
+.eg-formula-bar .eg-cell-ref {
+  min-width: 64px;
+  font-weight: 600;
+  color: #111827;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.eg-formula-bar .eg-fx-label {
+  color: #6b7280;
+  font-style: italic;
+  margin-right: 4px;
+}
+.eg-formula-bar input {
+  flex: 1;
+  border: 1px solid var(--eg-border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  outline: none;
+}
+.eg-formula-bar input:focus {
+  border-color: var(--eg-selected);
+  box-shadow: 0 0 0 2px var(--eg-selected-bg);
+}
+
+.eg-coord-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #374151;
+  user-select: none;
+  cursor: pointer;
+  padding: 3px 8px;
+  border: 1px solid var(--eg-border);
+  border-radius: 4px;
+  background: #ffffff;
+  transition: background 0.12s, border-color 0.12s;
+  white-space: nowrap;
+}
+.eg-coord-toggle:hover {
+  background: var(--eg-header-bg);
+  border-color: #9ca3af;
+}
+.eg-coord-toggle input[type="checkbox"] {
+  margin: 0;
+  cursor: pointer;
+}
+
+.eg-icon-btn {
+  background: #ffffff;
+  border: 1px solid var(--eg-border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.2;
+  color: #374151;
+  font-family: inherit;
+  transition: background 0.12s, border-color 0.12s;
+  user-select: none;
+}
+.eg-icon-btn:hover:not(:disabled) {
+  background: var(--eg-header-bg);
+  border-color: #9ca3af;
+}
+.eg-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.eg-viewport {
+  overflow: auto;
+  position: relative;
+}
+
+.eg-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.eg-table th,
+.eg-table td {
+  border-right: 1px solid var(--eg-border);
+  border-bottom: 1px solid var(--eg-border);
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.eg-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--eg-header-bg);
+  color: var(--eg-header-fg);
+  font-weight: 500;
+  text-align: center;
+  padding: 4px 6px;
+  user-select: none;
+  transition: background 0.12s, color 0.12s;
+}
+
+.eg-table tbody th.eg-row-header {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--eg-header-bg);
+  color: var(--eg-header-fg);
+  font-weight: 500;
+  text-align: left;
+  padding: 0 10px;
+  user-select: none;
+  border-right: 1px solid var(--eg-border);
+  transition: background 0.12s, color 0.12s;
+}
+
+/* Active col/row header highlight */
+.eg-table th.eg-header-active {
+  background: #e6edf7;
+  color: #0969da;
+  font-weight: 600;
+}
+
+/* 外部指定的整列高亮 (用於對照表，例如 LY 跟著 CY active row 連動) */
+.eg-table th.eg-row-header.eg-row-highlight {
+  background: #fef3c7;
+  color: #78350f;
+  font-weight: 600;
+}
+.eg-cell.eg-row-highlight {
+  background: rgba(251, 191, 36, 0.12);
+}
+
+/* 外部指定的整欄高亮 (對稱 highlightRow) */
+.eg-table thead th.eg-col-highlight {
+  background: #fef3c7;
+  color: #78350f;
+  font-weight: 600;
+}
+.eg-cell.eg-col-highlight {
+  background: rgba(251, 191, 36, 0.12);
+}
+
+/* 交叉點 — 同時屬於 highlightRow 與 highlightCol 的 cell 顏色更深 */
+.eg-cell.eg-row-highlight.eg-col-highlight {
+  background: rgba(251, 191, 36, 0.28);
+}
+
+/* Column header (vertical stack when showCoord on) */
+.eg-header-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+  gap: 1px;
+}
+.eg-header-stack .eg-header-primary {
+  font-weight: 500;
+}
+.eg-header-stack .eg-header-coord {
+  font-size: 10px;
+  color: #9ca3af;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+.eg-table th.eg-header-active .eg-header-coord {
+  color: #3b82f6;
+}
+
+/* Row header (horizontal inline when showCoord on) */
+.eg-header-inline {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eg-header-inline .eg-header-coord {
+  font-size: 11px;
+  color: #9ca3af;
+  font-weight: 400;
+  min-width: 16px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.eg-header-inline .eg-header-primary {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eg-table th.eg-header-active .eg-header-inline .eg-header-coord {
+  color: #3b82f6;
+}
+
+.eg-table thead th.eg-corner {
+  left: 0;
+  z-index: 3;
+}
+
+.eg-cell {
+  position: relative;
+  padding: 4px 8px;
+  cursor: cell;
+  min-width: 20px;
+  color: #111827;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.eg-cell.eg-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.eg-cell.eg-selected {
+  outline: 2px solid var(--eg-selected);
+  outline-offset: -2px;
+  background: #ffffff;
+  z-index: 1;
+}
+
+.eg-cell.eg-in-range {
+  background: var(--eg-range-bg);
+}
+
+.eg-cell.eg-copy-marked {
+  outline: 1px dashed var(--eg-copy-dash);
+  outline-offset: -1px;
+}
+
+.eg-cell.eg-error {
+  color: var(--eg-error);
+  font-weight: 600;
+}
+
+.eg-cell-editor {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--eg-selected);
+  background: #fff;
+  padding: 4px 8px;
+  font: inherit;
+  color: inherit;
+  outline: none;
+  box-sizing: border-box;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Fill handle — Excel 風格右下角小方塊 */
+.eg-fill-handle {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 8px;
+  height: 8px;
+  background: var(--eg-selected);
+  border: 1px solid #ffffff;
+  cursor: crosshair;
+  z-index: 4;
+  box-sizing: border-box;
+}
+.eg-fill-handle:hover {
+  transform: scale(1.25);
+  transform-origin: bottom right;
+}
+
+/* 拖曳過程中的填入預覽 */
+.eg-cell.eg-fill-preview {
+  outline: 1px dashed var(--eg-selected);
+  outline-offset: -1px;
+  background: rgba(9, 105, 218, 0.05);
+}
+
+/* ---------- 右鍵選單 ---------- */
+.eg-context-menu {
+  position: fixed;
+  background: #ffffff;
+  border: 1px solid var(--eg-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+  padding: 4px 0;
+  min-width: 180px;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  z-index: 100;
+  font-size: 13px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.eg-cm-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: #111827;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+}
+.eg-cm-item:hover:not(:disabled) {
+  background: var(--eg-selected);
+  color: #ffffff;
+}
+.eg-cm-item:hover:not(:disabled) .eg-cm-shortcut,
+.eg-cm-item:hover:not(:disabled) .eg-cm-hint {
+  color: rgba(255, 255, 255, 0.85);
+}
+.eg-cm-item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.eg-cm-shortcut {
+  color: #9ca3af;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.eg-cm-hint {
+  color: #9ca3af;
+  font-size: 11px;
+  margin-left: 8px;
+}
+.eg-cm-sep {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 4px 0;
+}
+.eg-cm-section-label {
+  padding: 4px 14px 2px;
+  font-size: 11px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- 批量運算 dialog ---------- */
+.eg-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.eg-dialog {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  width: 460px;
+  max-width: 92vw;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+
+.eg-dialog-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--eg-border);
+  font-weight: 600;
+  font-size: 15px;
+  color: #111827;
+}
+
+.eg-dialog-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.eg-dialog-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.eg-dialog-label {
+  min-width: 60px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.eg-dialog-value {
+  color: #111827;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.eg-dialog-input {
+  flex: 1;
+  border: 1px solid var(--eg-border);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #111827;
+  outline: none;
+  background: #fff;
+}
+.eg-dialog-input:focus {
+  border-color: var(--eg-selected);
+  box-shadow: 0 0 0 2px var(--eg-selected-bg);
+}
+
+.eg-dialog-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+.eg-dialog-presets button {
+  padding: 4px 10px;
+  border: 1px solid var(--eg-border);
+  background: #fff;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 12px;
+  color: #374151;
+  cursor: pointer;
+}
+.eg-dialog-presets button:hover {
+  background: var(--eg-header-bg);
+  border-color: #9ca3af;
+}
+
+.eg-dialog-preview {
+  margin-top: 8px;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+}
+
+.eg-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.eg-preview-item {
+  display: grid;
+  grid-template-columns: 44px 1fr 20px 1fr;
+  align-items: baseline;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+.eg-preview-item.is-formula {
+  color: #374151;
+  font-style: italic;
+}
+.eg-preview-id {
+  color: #6b7280;
+}
+.eg-preview-before {
+  color: #6b7280;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eg-preview-arrow {
+  color: #9ca3af;
+  text-align: center;
+}
+.eg-preview-after {
+  color: #059669;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eg-preview-more {
+  font-size: 11px;
+  color: #9ca3af;
+  padding-left: 52px;
+}
+.eg-preview-summary {
+  font-size: 11px;
+  color: #6b7280;
+  padding-top: 6px;
+  border-top: 1px dashed #e5e7eb;
+}
+.eg-dialog-error {
+  color: var(--eg-error);
+  font-size: 12px;
+}
+
+.eg-dialog-footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--eg-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  background: #fbfcfd;
+}
+
+.eg-dialog-btn {
+  padding: 7px 16px;
+  border: 1px solid var(--eg-border);
+  border-radius: 5px;
+  background: #ffffff;
+  color: #374151;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.eg-dialog-btn:hover:not(:disabled) {
+  background: var(--eg-header-bg);
+}
+.eg-dialog-btn.eg-dialog-btn-primary {
+  background: var(--eg-selected);
+  border-color: var(--eg-selected);
+  color: #ffffff;
+  font-weight: 500;
+}
+.eg-dialog-btn.eg-dialog-btn-primary:hover:not(:disabled) {
+  background: #0858ba;
+}
+.eg-dialog-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.eg-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-top: 1px solid var(--eg-border);
+  background: #fbfcfd;
+  color: #6b7280;
+  font-size: 12px;
+}

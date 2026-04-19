@@ -1,0 +1,347 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC",
+    "PingFang TC", "Microsoft JhengHei", Roboto, Helvetica, Arial, sans-serif;
+  background: #f5f6fa;
+  color: #1f2937;
+}
+
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-header {
+  margin-bottom: 20px;
+}
+
+.page-header h1 {
+  font-size: 24px;
+  margin: 0 0 6px 0;
+  color: #111827;
+}
+
+.page-header p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.pivot-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  padding: 16px;
+}
+
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.summary-card .label {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.summary-card .value {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.top-nav {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.top-nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-nav .brand {
+  font-weight: 700;
+  font-size: 16px;
+  color: #111827;
+}
+
+.top-nav .nav-links {
+  display: flex;
+  gap: 16px;
+}
+
+.top-nav .nav-links a {
+  color: #374151;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.12s;
+}
+
+.top-nav .nav-links a:hover {
+  background: #f3f4f6;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid #0969da;
+  border-radius: 6px;
+  background: #0969da;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+  font-family: inherit;
+}
+
+.btn:hover {
+  background: #0858ba;
+  border-color: #0858ba;
+}
+
+.btn.btn-secondary {
+  background: #ffffff;
+  color: #374151;
+  border-color: #d0d7de;
+}
+
+.btn.btn-secondary:hover {
+  background: #f6f8fa;
+}
+
+code {
+  background: #f3f4f6;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+/* ======= Budget 頁面的 LY / Δ 區塊 ======= */
+
+.budget-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.budget-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.budget-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.budget-controls select {
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  background: #ffffff;
+  font-family: inherit;
+}
+
+.budget-controls .inline-check {
+  cursor: pointer;
+}
+.budget-controls .inline-check input[type="checkbox"] {
+  margin: 0;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #6b7280;
+  margin: 14px 0 6px;
+  padding-left: 2px;
+}
+
+.ly-badge,
+.cy-badge,
+.delta-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-right: 2px;
+}
+.ly-badge {
+  background: #fef3c7;
+  color: #92400e;
+}
+.cy-badge {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.delta-badge {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.ly-section,
+.cy-section {
+  margin-bottom: 12px;
+}
+
+/* Row-only LY strip 與 Δ% strip */
+.ly-strip,
+.delta-strip {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.ly-strip {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+.delta-strip {
+  background: #f9fafb;
+}
+
+.strip-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+  font-weight: 500;
+}
+
+.strip-row {
+  display: flex;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* strip 水平捲動容器；跟 CY grid 的 .eg-viewport 由 BudgetEditor 同步 */
+.strip-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* 隱藏水平捲軸 (因為由 CY 的捲軸驅動)，但保留捲動能力 */
+  scrollbar-width: none;
+}
+.strip-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.strip-cell {
+  padding: 4px 8px;
+  border-right: 1px solid #f3f4f6;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  overflow: hidden;
+  flex: none;
+  position: relative;
+  box-sizing: border-box;
+}
+.strip-cell:last-child {
+  border-right: none;
+}
+
+/* active 欄位的高亮 — 用 outline 避免改變 layout 導致錯位 */
+.strip-cell.strip-cell-active {
+  outline: 2px solid #f59e0b;
+  outline-offset: -2px;
+  background: rgba(251, 191, 36, 0.22);
+  border-radius: 3px;
+  z-index: 1;
+}
+
+.strip-col-label {
+  font-size: 10px;
+  color: #9ca3af;
+  font-family: inherit;
+  margin-bottom: 1px;
+}
+
+.strip-val {
+  color: #374151;
+}
+
+/* Δ% ExcelGrid 的 cell 上色 (via cellClassName prop) */
+.eg-cell.budget-delta-pos {
+  color: #059669;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.eg-cell.budget-delta-neg {
+  color: #dc2626;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.eg-cell.budget-delta-zero {
+  color: #6b7280;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * 隱藏 LY/Δ strip ExcelGrid 的水平捲軸 (捲動由 CY 驅動同步)
+ * 垂直只有一列，也不需要垂直捲軸
+ */
+.budget-strip-grid .eg-viewport {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.budget-strip-grid .eg-viewport::-webkit-scrollbar {
+  display: none;
+}

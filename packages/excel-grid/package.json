@@ -1,0 +1,22 @@
+{
+  "name": "@excel-grid/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable Excel-like editable grid component for React with formula support, keyboard navigation, and range selection.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "keywords": [
+    "react",
+    "spreadsheet",
+    "grid",
+    "excel",
+    "formula"
+  ]
+}
